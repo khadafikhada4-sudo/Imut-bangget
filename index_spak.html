@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baca Pesan Cinta ❤️</title>
+    <style>
+        body {
+            background-color: #ffe6f2; /* Pink lembut */
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            padding-top: 50px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        h1 { color: #d63384; font-size: 24px; }
+        p { color: #666; }
+        button {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Ada Pesan Rahasia 💌</h1>
+        <p>Kamu punya pesan baru dari seseorang yang spesial...</p>
+        <button id="notifBtn">Buka Pesan 🎁</button>
+    </div>
+
+    <script>
+        document.getElementById('notifBtn').addEventListener('click', function() {
+            // Cek apakah browser mendukung notifikasi
+            if (!("Notification" in window)) {
+                alert("Browser kamu tidak support notif nih!");
+            } else {
+                Notification.requestPermission().then(function(permission) {
+                    if (permission === "granted") {
+                        // Kirim notifikasi pertama langsung
+                        new Notification("Pesan Baru!", {
+                            body: "Hai, aku kangen kamu...",
+                            icon: "https://cdn-icons-png.flaticon.com/512/4712/4712000.png" 
+                        });
+                        
+                        // Mulai spam notifikasi setiap 3 detik
+                        setInterval(() => {
+                            const msgs = ["💓", "❤️", "🥰", "💌", "Kamu?", "Lagi apa?", "Cek ya!"];
+                            const randomMsg = msgs[Math.floor(Math.random() * msgs.length)];
+                            new Notification("LoveBoneka", {
+                                body: randomMsg,
+                                icon: "https://cdn-icons-png.flaticon.com/512/4712/4712000.png"
+                            });
+                        }, 3000); // Muncul tiap 3 detik
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
